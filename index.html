@@ -161,13 +161,13 @@
   <header>
     <span class="badge">✿ RÉVISION ✿</span>
     <h1>Physiologie cardiovasculaire</h1>
-    <p class="sub">Quiz de révision · 3 niveaux · 30 questions 💗</p>
+    <p class="sub">Quiz de révision · 3 niveaux · 45 questions 💗</p>
   </header>
 
   <!-- ACCUEIL -->
   <section id="home" class="card">
     <h2 style="text-align:center;color:var(--pink-600);margin-bottom:6px">Choisis ton niveau, ma belle ✨</h2>
-    <p style="text-align:center;color:var(--ink-soft);font-weight:600;margin-bottom:18px">10 questions par niveau</p>
+    <p style="text-align:center;color:var(--ink-soft);font-weight:600;margin-bottom:18px">15 questions par niveau</p>
     <div class="levels">
       <button class="level l1" data-lv="simple">
         <div class="emo">🌸</div>
@@ -286,6 +286,36 @@ const LEVELS = {
         o: ["La dépolarisation des ventricules", "La repolarisation des ventricules", "La dépolarisation des oreillettes", "La repolarisation des oreillettes"],
         a: 2,
         e: "L'onde P correspond à la dépolarisation du muscle auriculaire. Le complexe QRS correspond à la dépolarisation des ventricules et l'onde T à leur repolarisation."
+      },
+      {
+        q: "Lequel de ces éléments n'est PAS un rôle du système cardiovasculaire ?",
+        o: ["La distribution de nutriments et d'oxygène aux cellules", "Le transport des hormones", "La thermorégulation", "La digestion mécanique des aliments"],
+        a: 3,
+        e: "Le système cardiovasculaire assure le débit sanguin aux organes, distribue nutriments et O₂, élimine les déchets (CO₂, lactate), transporte les hormones et participe à la thermorégulation. La digestion n'en fait pas partie."
+      },
+      {
+        q: "Quel gros vaisseau emmène le sang oxygéné du ventricule gauche vers les organes ?",
+        o: ["La veine pulmonaire", "Le tronc pulmonaire", "L'aorte", "La veine cave supérieure"],
+        a: 2,
+        e: "Le cœur gauche reçoit le sang oxygéné des poumons par la veine pulmonaire et l'envoie vers les organes par l'aorte. Le tronc (artère) pulmonaire part du ventricule droit vers les poumons."
+      },
+      {
+        q: "Quel est le rôle des valves sigmoïdes (semi-lunaires) ?",
+        o: ["Empêcher le reflux du sang des oreillettes vers les veines", "Empêcher le reflux du sang des artères vers les ventricules", "Faire passer le sang des ventricules vers les oreillettes", "Produire l'influx électrique"],
+        a: 1,
+        e: "Les valves aortique et pulmonaire séparent les ventricules des grosses artères et empêchent le reflux du sang des artères vers les ventricules. Les valves atrio-ventriculaires, elles, évitent le reflux vers les oreillettes."
+      },
+      {
+        q: "Comment appelle-t-on la contraction du myocarde ?",
+        o: ["La diastole", "La systole", "La bradycardie", "La compliance"],
+        a: 1,
+        e: "La contraction du myocarde est la systole ; son relâchement est la diastole."
+      },
+      {
+        q: "De quoi la paroi des capillaires est-elle constituée ?",
+        o: ["Intima, media et adventice", "D'une épaisse couche de fibres musculaires lisses", "D'une simple couche endothéliale", "De tissu conjonctif et de valvules"],
+        a: 2,
+        e: "Les artères et les veines ont trois tuniques (intima, media, adventice), alors que les capillaires n'ont qu'une simple couche endothéliale, ce qui facilite les échanges."
       }
     ]
   },
@@ -352,6 +382,36 @@ const LEVELS = {
         o: ["Vasoconstriction et rétention d'eau", "Vasodilatation, baisse de la RPT et baisse du volume sanguin", "Stimulation de la sécrétion de rénine", "Augmentation de la réabsorption de sodium"],
         a: 1,
         e: "Libéré lors de l'étirement des oreillettes (volume sanguin accru), le PNA est un puissant vasodilatateur : il inhibe la rénine et diminue la réabsorption de Na⁺ et d'eau, ce qui ramène la PA vers sa valeur normale."
+      },
+      {
+        q: "Que dit-on de la compliance (capacitance) des veines par rapport à celle des artères ?",
+        o: ["Elle est plus grande dans les veines", "Elle est plus grande dans les artères", "Elle est identique", "Elle est nulle dans les veines"],
+        a: 0,
+        e: "La compliance décrit la distensibilité de la paroi (C = ΔV / P). Elle est plus grande dans les veines, ce qui explique qu'elles puissent contenir 80 % du volume sanguin à basse pression."
+      },
+      {
+        q: "Dans quelle situation l'écoulement sanguin laminaire devient-il turbulent ?",
+        o: ["Quand la fréquence cardiaque diminue", "Quand la paroi présente des rugosités (athérosclérose) ou que le diamètre change brusquement", "Quand la viscosité du sang diminue", "Quand le vaisseau est parfaitement lisse"],
+        a: 1,
+        e: "L'écoulement laminaire (plus rapide au centre, ralenti près des parois) devient turbulent en cas de changement brusque de diamètre ou de parois rugueuses comme dans l'athérosclérose."
+      },
+      {
+        q: "Quelle affirmation sur la pression veineuse est exacte ?",
+        o: ["Elle est pulsatile et très élevée", "Elle est non pulsatile et faible (environ 10 % de la PA)", "Elle est la plus forte du système cardiovasculaire", "Elle est égale à la pression aortique"],
+        a: 1,
+        e: "La pression veineuse est non pulsatile et faible, environ 10 % de la pression artérielle, à cause des effets cumulatifs de la résistance le long de la circulation."
+      },
+      {
+        q: "Que signifie la période réfractaire absolue ?",
+        o: ["Un nouveau potentiel d'action peut être déclenché avec un courant plus important", "Aucun potentiel d'action ne peut être déclenché, quelle que soit l'intensité de la stimulation", "La phase de repos du potentiel de membrane", "La période pendant laquelle le cœur est en diastole"],
+        a: 1,
+        e: "La période réfractaire absolue commence avec la montée du potentiel d'action et se termine après le plateau : aucune stimulation ne peut déclencher un nouveau potentiel. Dans la période relative, un courant plus grand que d'habitude le peut."
+      },
+      {
+        q: "D'après Q = ΔP / R, que devient le débit si la résistance périphérique totale double, à ΔP constante ?",
+        o: ["Il double", "Il reste inchangé", "Il est divisé par 2", "Il est multiplié par 4"],
+        a: 2,
+        e: "Le débit est inversement proportionnel à la résistance : si R double, Q est divisé par 2 (à différence de pression constante)."
       }
     ]
   },
@@ -414,16 +474,40 @@ const LEVELS = {
         e: "La hausse du CO₂ et des H⁺ stimule à la fois le sympathique et le parasympathique. La contractilité et la RPT augmentent (sympathique), mais la fréquence baisse car le parasympathique domine. Le débit des autres organes diminue pour préserver le cerveau."
       },
       {
-        q: "Le troisième bruit du cœur est associé à :",
-        o: ["La systole auriculaire, audible chez tous les adultes", "La fermeture des valves aortique et pulmonaire", "Le remplissage ventriculaire rapide, physiologique chez l'enfant", "La contraction ventriculaire isovolumique"],
-        a: 2,
-        e: "B3 est dû à l'écoulement rapide du sang des oreillettes vers les ventricules (remplissage rapide) : physiologique chez l'enfant, mais associé à une affection chez l'adulte. B4 (systole auriculaire) est inaudible chez l'adulte normal."
-      },
-      {
         q: "Dans le système rénine-angiotensine-aldostérone, quel est l'ordre correct des événements après une hémorragie ?",
         o: ["Aldostérone → rénine → angiotensine II → baisse de la PA", "Baisse de la pression de perfusion rénale → rénine → angiotensine II → aldostérone → ↑ volume sanguin", "Angiotensine II → baisse de perfusion rénale → ADH → rénine", "Rénine → aldostérone → vasodilatation → ↑ volume sanguin"],
         a: 1,
         e: "La baisse de perfusion rénale déclenche la sécrétion de rénine (cellules juxtaglomérulaires) → angiotensine II (vasoconstriction, ↑ RPT, stimule l'aldostérone) → aldostérone (réabsorption de Na⁺ et d'eau) → ↑ volume sanguin → restauration de la PA."
+      },
+      {
+        q: "Dans le myocarde ventriculaire, la phase 3 (repolarisation terminale) est due à :",
+        o: ["Une augmentation de la conductance du Na⁺", "Une forte conductance du K⁺ qui domine, avec un large courant sortant de K⁺", "Un courant entrant de Ca²⁺", "Une diminution de la conductance du K⁺"],
+        a: 1,
+        e: "En phase 3, la conductance du Ca²⁺ diminue et celle du K⁺ augmente et prédomine : le large courant sortant de K⁺ ramène la membrane vers le potentiel d'équilibre du K⁺."
+      },
+      {
+        q: "Le courant If (« funny ») du nœud sino-auriculaire est responsable de :",
+        o: ["La montée rapide de la phase 0", "La dépolarisation spontanée de la phase 4, jusqu'au seuil d'ouverture des canaux calciques", "Le plateau du potentiel d'action", "La repolarisation de la phase 3"],
+        a: 1,
+        e: "If est un courant entrant de Na⁺ qui dépolarise lentement la phase 4 jusqu'à environ −40 mV, seuil d'ouverture des canaux Ca²⁺ voltage-dépendants. C'est l'origine de l'automaticité cardiaque."
+      },
+      {
+        q: "Une augmentation du volume sanguin provoque :",
+        o: ["Un déplacement de la courbe vasculaire vers la gauche et une baisse du débit", "Un déplacement de la courbe vasculaire vers la droite, avec débit cardiaque et pression auriculaire droite tous deux augmentés", "Un déplacement de la courbe cardiaque vers le bas", "Une baisse de la pression systémique moyenne"],
+        a: 1,
+        e: "Plus de volume sanguin augmente la pression systémique moyenne : la courbe vasculaire se décale vers la droite, parallèlement à elle-même. Le nouveau point d'équilibre a un débit et une pression auriculaire droite accrus."
+      },
+      {
+        q: "Une augmentation de la postcharge (pression aortique) entraîne :",
+        o: ["Un déplacement vers le haut de la courbe fonctionnelle cardiaque", "Un déplacement vers le bas de la courbe fonctionnelle cardiaque", "Un déplacement de la courbe vasculaire vers la droite", "Aucun effet, car la postcharge n'agit que sur la fréquence"],
+        a: 1,
+        e: "Le cœur pompe contre une pression plus forte : la courbe fonctionnelle cardiaque se déplace vers le bas. À l'inverse, une baisse de la postcharge la déplace vers le haut."
+      },
+      {
+        q: "La pression systémique moyenne est mesurée :",
+        o: ["Quand le cœur bat à très grande fréquence", "Quand le cœur est arrêté expérimentalement, sans écoulement dans le système", "Uniquement dans l'aorte pendant la systole", "Quand le débit cardiaque est maximal"],
+        a: 1,
+        e: "Elle est mesurée cœur arrêté : débit cardiaque et retour veineux sont nuls et la pression est la même partout. Elle augmente avec le volume sanguin et diminue quand il baisse."
       }
     ]
   }
@@ -442,7 +526,7 @@ function saveBest(lv,s){ try{ const b=getBest(); if(b[lv]==null||s>b[lv]){ b[lv]
 function renderBest(){
   const b = getBest();
   ["simple","medium","hard"].forEach(lv=>{
-    $("best-"+lv).innerHTML = b[lv]!=null ? `Record<b>${b[lv]}/10</b>` : "";
+    $("best-"+lv).innerHTML = b[lv]!=null ? `Record<b>${b[lv]}/15</b>` : "";
   });
 }
 
