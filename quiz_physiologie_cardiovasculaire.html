@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz de révision – Physiologie cardiovasculaire 💗</title>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink-50:#fff0f6; --pink-100:#ffe0ee; --pink-200:#ffc2dd; --pink-300:#ff9cc7;
+    --pink-400:#ff6fae; --pink-500:#f0479a; --pink-600:#c92c7e;
+    --lilac:#e9d5ff; --lilac-d:#a855f7; --peach:#ffd9c7;
+    --ink:#5a2346; --ink-soft:#8d5675;
+    --ok:#2fb67c; --ok-bg:#dcfbec; --ko:#e0455f; --ko-bg:#ffe3e8;
+    --card:rgba(255,255,255,.85);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Quicksand','Trebuchet MS',system-ui,sans-serif;
+    color:var(--ink);
+    min-height:100vh;
+    background:
+      radial-gradient(circle at 10% 10%, #ffd1e8 0, transparent 40%),
+      radial-gradient(circle at 90% 20%, #e9d5ff 0, transparent 40%),
+      radial-gradient(circle at 50% 100%, #ffe0cf 0, transparent 45%),
+      linear-gradient(160deg,#fff0f6,#ffe6f2 50%,#f5e6ff);
+    background-attachment:fixed;
+    padding:24px 14px 60px;
+    overflow-x:hidden;
+  }
+  /* floating decorations */
+  .float{position:fixed;pointer-events:none;z-index:0;opacity:.55;animation:drift linear infinite;user-select:none}
+  @keyframes drift{
+    0%{transform:translateY(105vh) rotate(0deg)}
+    100%{transform:translateY(-15vh) rotate(360deg)}
+  }
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto}
+
+  header{text-align:center;margin-bottom:22px}
+  .badge{display:inline-block;background:linear-gradient(90deg,var(--pink-400),var(--lilac-d));color:#fff;
+    font-weight:700;font-size:.8rem;padding:6px 16px;border-radius:99px;letter-spacing:.04em;
+    box-shadow:0 6px 16px rgba(240,71,154,.3)}
+  h1{font-family:'Pacifico','Brush Script MT',cursive;font-weight:400;font-size:clamp(2rem,7vw,3.1rem);
+    color:var(--pink-500);margin:12px 0 4px;text-shadow:3px 3px 0 #fff, 5px 5px 0 var(--pink-200);line-height:1.2}
+  .sub{color:var(--ink-soft);font-weight:600}
+
+  .card{
+    background:var(--card);
+    backdrop-filter:blur(8px);
+    border:2.5px solid #fff;
+    border-radius:28px;
+    box-shadow:0 14px 40px rgba(240,71,154,.18), 0 0 0 4px rgba(255,194,221,.5);
+    padding:26px 22px;
+  }
+  .hidden{display:none!important}
+
+  /* level cards */
+  .levels{display:grid;gap:16px;margin-top:6px}
+  .level{
+    display:flex;align-items:center;gap:16px;text-align:left;width:100%;
+    border:none;cursor:pointer;font-family:inherit;color:var(--ink);
+    padding:18px 20px;border-radius:22px;background:#fff;
+    border:2.5px solid var(--pink-200);
+    transition:transform .2s, box-shadow .2s, border-color .2s;
+  }
+  .level:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 12px 26px rgba(240,71,154,.25);border-color:var(--pink-400)}
+  .level .emo{font-size:2.6rem;width:70px;height:70px;border-radius:50%;display:grid;place-items:center;flex:none}
+  .l1 .emo{background:linear-gradient(135deg,#ffe0ee,#ffc2dd)}
+  .l2 .emo{background:linear-gradient(135deg,#f3e3ff,#e0c2ff)}
+  .l3 .emo{background:linear-gradient(135deg,#ffd9d9,#ffb0c4)}
+  .level h3{font-size:1.3rem;color:var(--pink-600)}
+  .level p{font-size:.92rem;color:var(--ink-soft);font-weight:500}
+  .best{margin-left:auto;text-align:center;font-weight:700;font-size:.8rem;color:var(--ink-soft);flex:none}
+  .best b{display:block;font-size:1.15rem;color:var(--pink-500)}
+
+  .intro-box{margin-top:20px;padding:14px 16px;border-radius:18px;background:var(--pink-50);border:2px dashed var(--pink-300);font-size:.92rem;font-weight:500}
+
+  /* quiz */
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-weight:700;font-size:.9rem}
+  .pill{background:var(--pink-100);color:var(--pink-600);padding:5px 14px;border-radius:99px}
+  .home-btn{background:none;border:none;font-family:inherit;font-weight:700;color:var(--ink-soft);cursor:pointer;font-size:.9rem}
+  .home-btn:hover{color:var(--pink-500)}
+  .progress{height:14px;border-radius:99px;background:var(--pink-100);overflow:hidden;margin-bottom:22px;border:2px solid #fff;box-shadow:inset 0 2px 4px rgba(240,71,154,.15)}
+  .progress>div{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--pink-300),var(--pink-500),var(--lilac-d));transition:width .5s cubic-bezier(.3,1.4,.5,1)}
+  .qnum{font-size:.85rem;font-weight:700;color:var(--lilac-d);letter-spacing:.06em;text-transform:uppercase}
+  .question{font-size:1.25rem;font-weight:700;margin:6px 0 20px;line-height:1.45}
+  .options{display:grid;gap:11px}
+  .opt{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;
+    font-family:inherit;font-size:1rem;font-weight:600;color:var(--ink);
+    background:#fff;border:2.5px solid var(--pink-200);border-radius:18px;padding:13px 16px;cursor:pointer;
+    transition:all .18s;
+  }
+  .opt .k{flex:none;width:32px;height:32px;border-radius:50%;background:var(--pink-100);color:var(--pink-600);display:grid;place-items:center;font-weight:700;font-size:.9rem;transition:all .18s}
+  .opt:hover:not(:disabled){border-color:var(--pink-400);background:var(--pink-50);transform:translateX(5px)}
+  .opt:disabled{cursor:default}
+  .opt.correct{background:var(--ok-bg);border-color:var(--ok);animation:pop .4s}
+  .opt.correct .k{background:var(--ok);color:#fff}
+  .opt.wrong{background:var(--ko-bg);border-color:var(--ko);animation:shake .4s}
+  .opt.wrong .k{background:var(--ko);color:#fff}
+  .opt.dim{opacity:.55}
+  @keyframes pop{50%{transform:scale(1.03)}}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+
+  .feedback{margin-top:18px;padding:16px 18px;border-radius:20px;font-weight:500;line-height:1.55;animation:slide .35s}
+  @keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .feedback.ok{background:var(--ok-bg);border:2px solid var(--ok)}
+  .feedback.ko{background:var(--ko-bg);border:2px solid var(--ko)}
+  .feedback strong{display:block;font-size:1.05rem;margin-bottom:4px}
+  .feedback .sol{display:block;margin:6px 0;font-weight:700}
+
+  .btn{
+    font-family:inherit;font-weight:700;font-size:1.02rem;color:#fff;border:none;cursor:pointer;
+    padding:13px 28px;border-radius:99px;
+    background:linear-gradient(90deg,var(--pink-400),var(--pink-500));
+    box-shadow:0 8px 20px rgba(240,71,154,.35);transition:transform .15s, box-shadow .15s;
+  }
+  .btn:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(240,71,154,.45)}
+  .btn.alt{background:#fff;color:var(--pink-600);border:2.5px solid var(--pink-300);box-shadow:none}
+  .btn.alt:hover{background:var(--pink-50)}
+  .actions{display:flex;justify-content:flex-end;margin-top:18px}
+  .actions.center{justify-content:center;flex-wrap:wrap;gap:12px;margin-top:26px}
+
+  /* results */
+  .res{text-align:center}
+  .ring{
+    --p:0;width:170px;height:170px;border-radius:50%;margin:10px auto 14px;display:grid;place-items:center;
+    background:conic-gradient(var(--pink-500) calc(var(--p)*1%), var(--pink-100) 0);
+    box-shadow:0 10px 28px rgba(240,71,154,.3);
+  }
+  .ring>div{width:136px;height:136px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:2.4rem;font-weight:700;color:var(--pink-500);line-height:1.1}
+  .ring small{display:block;font-size:.9rem;color:var(--ink-soft);font-weight:600}
+  .stars{font-size:2rem;letter-spacing:6px}
+  .msg{font-size:1.15rem;font-weight:700;margin:8px 0 4px;color:var(--pink-600)}
+  .review{margin-top:28px;text-align:left}
+  .review h3{font-size:1.15rem;color:var(--pink-600);margin-bottom:12px;text-align:center}
+  .rv{background:#fff;border:2px solid var(--pink-200);border-left:8px solid var(--ko);border-radius:18px;padding:14px 16px;margin-bottom:12px;font-size:.95rem;line-height:1.5}
+  .rv .q{font-weight:700;margin-bottom:6px}
+  .rv .you{color:var(--ko);font-weight:600}
+  .rv .good{color:var(--ok);font-weight:700}
+  .rv .ex{margin-top:6px;color:var(--ink-soft);font-weight:500}
+  .perfect{padding:18px;border-radius:20px;background:var(--ok-bg);border:2px solid var(--ok);text-align:center;font-weight:700;margin-top:24px}
+
+  canvas#confetti{position:fixed;inset:0;pointer-events:none;z-index:5}
+  footer{text-align:center;margin-top:26px;font-size:.82rem;color:var(--ink-soft);font-weight:600}
+
+  @media(max-width:520px){
+    .card{padding:20px 16px;border-radius:22px}
+    .level{padding:14px}
+    .level .emo{width:56px;height:56px;font-size:2rem}
+    .best{display:none}
+    .question{font-size:1.1rem}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+
+<div class="wrap">
+  <header>
+    <span class="badge">✿ RÉVISION ✿</span>
+    <h1>Physiologie cardiovasculaire</h1>
+    <p class="sub">Quiz de révision · 3 niveaux · 30 questions 💗</p>
+  </header>
+
+  <!-- ACCUEIL -->
+  <section id="home" class="card">
+    <h2 style="text-align:center;color:var(--pink-600);margin-bottom:6px">Choisis ton niveau, ma belle ✨</h2>
+    <p style="text-align:center;color:var(--ink-soft);font-weight:600;margin-bottom:18px">10 questions par niveau</p>
+    <div class="levels">
+      <button class="level l1" data-lv="simple">
+        <div class="emo">🌸</div>
+        <div><h3>Niveau Simple</h3><p>Les bases : anatomie, valves, vocabulaire essentiel</p></div>
+        <div class="best" id="best-simple"></div>
+      </button>
+      <button class="level l2" data-lv="medium">
+        <div class="emo">🌷</div>
+        <div><h3>Niveau Moyen</h3><p>Hémodynamique, ECG, cycle cardiaque, régulation</p></div>
+        <div class="best" id="best-medium"></div>
+      </button>
+      <button class="level l3" data-lv="hard">
+        <div class="emo">🌹</div>
+        <div><h3>Niveau Difficile</h3><p>Potentiels d'action, Frank-Starling, courbes fonctionnelles</p></div>
+        <div class="best" id="best-hard"></div>
+      </button>
+    </div>
+    <div class="intro-box">
+      💡 <b>Comment ça marche ?</b> Réponds à chaque question : en cas d'erreur, la bonne réponse et une petite explication s'affichent tout de suite. À la fin, tu obtiens ton score et le récapitulatif de tes erreurs.
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="card hidden">
+    <div class="topbar">
+      <button class="home-btn" id="quitBtn">← Menu</button>
+      <span class="pill" id="lvLabel"></span>
+      <span class="pill" id="scoreLive">Score : 0</span>
+    </div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="qnum" id="qnum"></div>
+    <div class="question" id="qtext"></div>
+    <div class="options" id="opts"></div>
+    <div id="fb"></div>
+    <div class="actions"><button class="btn hidden" id="nextBtn">Suivante →</button></div>
+  </section>
+
+  <!-- RESULTAT -->
+  <section id="result" class="card res hidden">
+    <div class="stars" id="stars"></div>
+    <div class="ring" id="ring"><div><span id="scoreBig"></span></div></div>
+    <div class="msg" id="msg"></div>
+    <p id="msgSub" style="color:var(--ink-soft);font-weight:600"></p>
+    <div id="review"></div>
+    <div class="actions center">
+      <button class="btn" id="retryBtn">🔁 Recommencer ce niveau</button>
+      <button class="btn alt" id="menuBtn">🏠 Changer de niveau</button>
+    </div>
+  </section>
+
+  <footer>Basé sur le cours de Physiologie cardiovasculaire · Dr KELLALI Narimane 🌷<br>Bon courage pour tes révisions ! 💕</footer>
+</div>
+
+<script>
+/* ============ BANQUE DE QUESTIONS ============ */
+const LEVELS = {
+  simple: {
+    label: "🌸 Niveau Simple",
+    questions: [
+      {
+        q: "Dans la petite circulation (circulation pulmonaire), le sang est pompé par le cœur droit :",
+        o: ["À travers les poumons, puis vers le cœur gauche", "À travers tous les organes sauf les poumons", "Directement vers l'aorte", "Des poumons vers l'oreillette droite"],
+        a: 0,
+        e: "La petite circulation relie le cœur droit aux poumons, puis au cœur gauche. C'est la grande circulation (systémique) qui irrigue tous les organes, poumons exceptés."
+      },
+      {
+        q: "Combien de cavités comporte le cœur ?",
+        o: ["2 : deux ventricules", "3 : une oreillette et deux ventricules", "4 : deux oreillettes (atriums) et deux ventricules", "5 : comme le nombre de gros vaisseaux"],
+        a: 2,
+        e: "Le cœur est un muscle creux à quatre cavités : deux oreillettes (atriums) et deux ventricules. Le chiffre 5 correspond aux gros vaisseaux (aorte, tronc pulmonaire, veine pulmonaire, veines caves supérieure et inférieure)."
+      },
+      {
+        q: "Quelle valve sépare l'oreillette gauche du ventricule gauche ?",
+        o: ["La valve tricuspide", "La valve mitrale (bicuspide)", "La valve aortique", "La valve pulmonaire"],
+        a: 1,
+        e: "La valve atrio-ventriculaire gauche est la valve mitrale, ou bicuspide. La tricuspide est du côté droit ; les valves aortique et pulmonaire (sigmoïdes) séparent les ventricules des grosses artères."
+      },
+      {
+        q: "Quel est le « pacemaker » naturel du cœur ?",
+        o: ["Le nœud atrio-ventriculaire (Aschoff-Tawara)", "Le faisceau de His", "Le nœud sinusal (Keith et Flack)", "Le réseau de Purkinje"],
+        a: 2,
+        e: "Le nœud sinusal (Keith et Flack), situé dans l'oreillette droite, est le pacemaker. Les autres structures du tissu nodal sont des pacemakers latents, plus lents."
+      },
+      {
+        q: "Le nerf vague (parasympathique) est qualifié de :",
+        o: ["Cardio-accélérateur : il provoque une tachycardie", "Cardio-modérateur : il ralentit le cœur (bradycardie)", "Vasoconstricteur des artérioles", "Nerf qui augmente la force de contraction"],
+        a: 1,
+        e: "Le nerf vague est cardio-modérateur (« frein vagal permanent ») : il ralentit la fréquence cardiaque et la conduction. Le sympathique, lui, est cardio-accélérateur."
+      },
+      {
+        q: "De l'extérieur vers l'intérieur, la paroi du cœur comprend :",
+        o: ["Endocarde → myocarde → péricarde", "Myocarde → péricarde → endocarde", "Péricarde → myocarde → endocarde", "Péricarde → endocarde → myocarde"],
+        a: 2,
+        e: "L'ordre est : péricarde (enveloppe séreuse), myocarde (muscle épais), puis endocarde (muqueuse qui tapisse les cavités)."
+      },
+      {
+        q: "Quelle proportion du volume sanguin les veines reçoivent-elles ?",
+        o: ["15 %", "30 %", "50 %", "80 %"],
+        a: 3,
+        e: "Les veines (volume non contraint) contiennent environ 80 % du volume sanguin, alors que les artères (volume contraint) n'en reçoivent que 15 %."
+      },
+      {
+        q: "Que désigne le terme « bradycardie » ?",
+        o: ["Une hausse de la fréquence cardiaque", "Une baisse de la fréquence cardiaque", "Une irrégularité du rythme", "Une hausse de la pression artérielle"],
+        a: 1,
+        e: "Bradycardie = baisse de la fréquence cardiaque. La hausse de la fréquence cardiaque s'appelle tachycardie."
+      },
+      {
+        q: "Combien dure environ un cycle cardiaque ?",
+        o: ["0,2 seconde", "0,8 seconde", "2 secondes", "5 secondes"],
+        a: 1,
+        e: "Chaque cycle cardiaque dure environ 0,8 seconde (soit environ 75 battements par minute)."
+      },
+      {
+        q: "Sur l'ECG, l'onde P représente :",
+        o: ["La dépolarisation des ventricules", "La repolarisation des ventricules", "La dépolarisation des oreillettes", "La repolarisation des oreillettes"],
+        a: 2,
+        e: "L'onde P correspond à la dépolarisation du muscle auriculaire. Le complexe QRS correspond à la dépolarisation des ventricules et l'onde T à leur repolarisation."
+      }
+    ]
+  },
+
+  medium: {
+    label: "🌷 Niveau Moyen",
+    questions: [
+      {
+        q: "Quels vaisseaux sont le siège de la plus forte résistance vasculaire et donc de la plus importante chute de pression ?",
+        o: ["L'aorte", "Les artérioles", "Les capillaires", "Les veines caves"],
+        a: 1,
+        e: "Les artérioles sont les principaux déterminants de la résistance périphérique car leur diamètre peut varier. C'est donc à leur niveau que la chute de pression est la plus importante."
+      },
+      {
+        q: "Quand l'irrigation sanguine du myocarde (artères coronaires) s'effectue-t-elle principalement ?",
+        o: ["Pendant la systole", "Pendant la diastole", "Uniquement pendant l'effort", "Pendant la contraction isovolumique"],
+        a: 1,
+        e: "Les coronaires naissent de l'aorte au-dessus de la valve aortique et le cœur est irrigué pendant la diastole (relâchement cardiaque)."
+      },
+      {
+        q: "D'après V = Q / A, pourquoi la vitesse du sang est-elle très faible dans les capillaires ?",
+        o: ["Parce que le débit y est nul", "Parce que la surface de section totale des capillaires est très grande", "Parce que leurs parois sont très épaisses", "Parce que la pression y est la plus élevée"],
+        a: 1,
+        e: "La vitesse est inversement proportionnelle à la surface de section. Comme la surface totale des capillaires est immense, la vitesse est faible, ce qui favorise les échanges à travers la paroi."
+      },
+      {
+        q: "Une personne a une PA de 120/80 mmHg. Sa pression artérielle moyenne (PAM) approximative est de :",
+        o: ["100 mmHg", "93 mmHg", "87 mmHg", "40 mmHg"],
+        a: 1,
+        e: "PAM ≈ pression diastolique + 1/3 de la pression différentielle. Ici : 120 − 80 = 40 (pression différentielle), puis 80 + 40/3 ≈ 93 mmHg."
+      },
+      {
+        q: "Les organes de la circulation systémique sont montés en parallèle. Que peut-on dire de la résistance totale de ce montage ?",
+        o: ["Elle est égale à la somme des résistances", "Elle est supérieure à chaque résistance individuelle", "Elle est inférieure à chacune des résistances individuelles", "Elle est toujours nulle"],
+        a: 2,
+        e: "En parallèle : 1/R totale = 1/R1 + 1/R2 + … + 1/Rn, donc la résistance totale est plus petite que chacune. C'est en série (dans un organe) qu'on additionne les résistances."
+      },
+      {
+        q: "Que se passe-t-il pour l'intervalle PR quand la vitesse de conduction dans le nœud atrio-ventriculaire diminue ?",
+        o: ["Il augmente (s'allonge)", "Il diminue (se raccourcit)", "Il ne change pas", "Il disparaît"],
+        a: 0,
+        e: "L'intervalle PR correspond au temps entre la dépolarisation des oreillettes et celle des ventricules : si la conduction au nœud AV ralentit, il s'allonge. À l'inverse, une hausse de la fréquence cardiaque le raccourcit."
+      },
+      {
+        q: "Dans le myocarde ventriculaire, quel mouvement ionique est responsable du plateau (phase 2) du potentiel d'action ?",
+        o: ["Un courant entrant de Ca²⁺ avec une baisse de la conductance du K⁺", "Un courant entrant de Na⁺", "Un large courant sortant de K⁺", "Un courant entrant de Cl⁻"],
+        a: 0,
+        e: "Pendant le plateau, l'entrée de Ca²⁺ (nécessaire à la contraction) est compensée par les courants sortants : le potentiel reste stable. La phase 0 est due au Na⁺ et la phase 3 au K⁺."
+      },
+      {
+        q: "Un agent à action dromotrope positive :",
+        o: ["Augmente la force de contraction", "Augmente la fréquence cardiaque", "Augmente la vitesse de conduction dans le nœud AV", "Diminue la contractilité"],
+        a: 2,
+        e: "Dromotrope = conduction. Chronotrope = fréquence ; inotrope = contractilité. Dromotrope positif = hausse de la vitesse de conduction à travers le nœud AV."
+      },
+      {
+        q: "Le premier bruit du cœur correspond à :",
+        o: ["La fermeture des valves sigmoïdes", "La fermeture des valves atrio-ventriculaires", "L'ouverture de la valve mitrale", "La systole auriculaire"],
+        a: 1,
+        e: "B1 = fermeture des valves atrio-ventriculaires au début de la contraction isovolumique. B2 = fermeture des valves semi-lunaires (aortique et pulmonaire)."
+      },
+      {
+        q: "Quel est l'effet du peptide natriurétique auriculaire (PNA) ?",
+        o: ["Vasoconstriction et rétention d'eau", "Vasodilatation, baisse de la RPT et baisse du volume sanguin", "Stimulation de la sécrétion de rénine", "Augmentation de la réabsorption de sodium"],
+        a: 1,
+        e: "Libéré lors de l'étirement des oreillettes (volume sanguin accru), le PNA est un puissant vasodilatateur : il inhibe la rénine et diminue la réabsorption de Na⁺ et d'eau, ce qui ramène la PA vers sa valeur normale."
+      }
+    ]
+  },
+
+  hard: {
+    label: "🌹 Niveau Difficile",
+    questions: [
+      {
+        q: "D'après la loi de Hagen-Poiseuille (R = 8ηl / πr⁴), que devient la résistance si le rayon du vaisseau est divisé par 2 ?",
+        o: ["Elle est multipliée par 2", "Elle est multipliée par 4", "Elle est multipliée par 8", "Elle est multipliée par 16"],
+        a: 3,
+        e: "La résistance est inversement proportionnelle à la puissance 4 du rayon : (1/2)⁴ = 1/16, donc la résistance est multipliée par 16. C'est pourquoi une petite variation du diamètre des artérioles a un grand effet."
+      },
+      {
+        q: "Quelle est la base ionique de la phase 0 (montée) du potentiel d'action du nœud sino-auriculaire ?",
+        o: ["Un courant entrant de Na⁺ rapide", "Un courant entrant de Ca²⁺", "Un courant sortant de K⁺", "Un courant sortant de Ca²⁺"],
+        a: 1,
+        e: "Dans le nœud SA, la phase 0 est due à l'entrée de Ca²⁺ (conductance accrue), contrairement au ventricule où c'est le Na⁺. Le courant If (Na⁺) intervient, lui, dans la dépolarisation spontanée de la phase 4."
+      },
+      {
+        q: "Pourquoi le muscle cardiaque est-il dit « intétanisable » ?",
+        o: ["Parce qu'il ne contient pas de sarcomères", "À cause de ses longues périodes réfractaires", "À cause de l'absence de jonctions Gap", "Parce qu'il n'a pas besoin de calcium"],
+        a: 1,
+        e: "Les périodes réfractaires (absolue puis relative) empêchent de déclencher un nouveau potentiel d'action pendant la contraction : une sommation en tétanos est impossible."
+      },
+      {
+        q: "Quelle est la chaîne correcte du mécanisme de Frank-Starling ?",
+        o: ["↑ VTD → ↑ longueur des fibres → ↑ force de contraction → ↑ volume d'éjection", "↑ VTD → ↓ longueur des fibres → ↓ force → ↓ volume d'éjection", "↑ postcharge → ↑ VTD → ↑ volume d'éjection", "↓ VTD → ↑ force de contraction → ↑ volume d'éjection"],
+        a: 0,
+        e: "Frank-Starling adapte le débit cardiaque au retour veineux : plus le remplissage (VTD, précharge) est important, plus les fibres sont étirées, plus la force développée est grande, donc plus le volume d'éjection augmente."
+      },
+      {
+        q: "Un agent inotrope positif (ex. digitaline) déplace le point d'équilibre vers :",
+        o: ["Un débit cardiaque plus élevé et une pression auriculaire droite plus basse", "Un débit cardiaque plus élevé et une pression auriculaire droite plus haute", "Un débit cardiaque plus bas et une pression auriculaire droite plus basse", "Un débit cardiaque plus bas et une pression auriculaire droite plus haute"],
+        a: 0,
+        e: "Le cœur éjecte plus de sang à chaque battement (volume d'éjection accru) : le débit augmente et la pression auriculaire droite baisse, car moins de sang reste dans l'oreillette."
+      },
+      {
+        q: "Lors d'une hémorragie (baisse du volume sanguin), la courbe fonctionnelle vasculaire :",
+        o: ["Se déplace vers la droite, parallèlement à elle-même", "Se déplace vers la gauche, parallèlement à elle-même", "Pivote : sa pente augmente", "Reste inchangée, seule la courbe cardiaque bouge"],
+        a: 1,
+        e: "La baisse du volume sanguin diminue la pression systémique moyenne et décale la courbe vasculaire vers la gauche, parallèlement à elle-même. Le nouvel équilibre présente un débit et une pression auriculaire droite diminués."
+      },
+      {
+        q: "Une augmentation de la résistance périphérique totale (vasoconstriction artériolaire) provoque :",
+        o: ["Une hausse du débit cardiaque et du retour veineux", "Une baisse du débit cardiaque et du retour veineux", "Une hausse du retour veineux seulement", "Aucune modification des courbes"],
+        a: 1,
+        e: "Avec une RPT augmentée, le sang est retenu du côté artériel : le retour veineux baisse, et le débit cardiaque diminue aussi (la postcharge augmente et la courbe cardiaque se déplace vers le bas)."
+      },
+      {
+        q: "Lors d'une AUGMENTATION de la PA, laquelle de ces réponses n'appartient PAS au baro-réflexe ?",
+        o: ["Augmentation du tonus parasympathique cardiaque", "Diminution de la vasoconstriction des artérioles", "Augmentation de la fréquence cardiaque", "Diminution de la vasoconstriction des veines"],
+        a: 2,
+        e: "Face à une hausse de PA, le baro-réflexe augmente le tonus parasympathique et diminue le tonus sympathique : la fréquence et la contractilité diminuent, les artérioles et les veines se relâchent. C'est un système de rétro-action négative."
+      },
+      {
+        q: "Dans l'ischémie cérébrale, que se passe-t-il ?",
+        o: ["La contractilité et la RPT diminuent, la fréquence cardiaque augmente", "La contractilité et la RPT augmentent, mais la fréquence cardiaque diminue", "Seule l'activité parasympathique augmente", "Le débit des autres organes augmente pour compenser"],
+        a: 1,
+        e: "La hausse du CO₂ et des H⁺ stimule à la fois le sympathique et le parasympathique. La contractilité et la RPT augmentent (sympathique), mais la fréquence baisse car le parasympathique domine. Le débit des autres organes diminue pour préserver le cerveau."
+      },
+      {
+        q: "Le troisième bruit du cœur est associé à :",
+        o: ["La systole auriculaire, audible chez tous les adultes", "La fermeture des valves aortique et pulmonaire", "Le remplissage ventriculaire rapide, physiologique chez l'enfant", "La contraction ventriculaire isovolumique"],
+        a: 2,
+        e: "B3 est dû à l'écoulement rapide du sang des oreillettes vers les ventricules (remplissage rapide) : physiologique chez l'enfant, mais associé à une affection chez l'adulte. B4 (systole auriculaire) est inaudible chez l'adulte normal."
+      },
+      {
+        q: "Dans le système rénine-angiotensine-aldostérone, quel est l'ordre correct des événements après une hémorragie ?",
+        o: ["Aldostérone → rénine → angiotensine II → baisse de la PA", "Baisse de la pression de perfusion rénale → rénine → angiotensine II → aldostérone → ↑ volume sanguin", "Angiotensine II → baisse de perfusion rénale → ADH → rénine", "Rénine → aldostérone → vasodilatation → ↑ volume sanguin"],
+        a: 1,
+        e: "La baisse de perfusion rénale déclenche la sécrétion de rénine (cellules juxtaglomérulaires) → angiotensine II (vasoconstriction, ↑ RPT, stimule l'aldostérone) → aldostérone (réabsorption de Na⁺ et d'eau) → ↑ volume sanguin → restauration de la PA."
+      }
+    ]
+  }
+};
+
+/* ============ OUTILS ============ */
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D"];
+const shuffle = arr => { const a = arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+let state = { level:null, qs:[], i:0, score:0, wrong:[], answered:false };
+
+/* meilleurs scores */
+function getBest(){ try{ return JSON.parse(localStorage.getItem("physio_quiz_best")||"{}"); }catch(e){ return {}; } }
+function saveBest(lv,s){ try{ const b=getBest(); if(b[lv]==null||s>b[lv]){ b[lv]=s; localStorage.setItem("physio_quiz_best",JSON.stringify(b)); } }catch(e){} }
+function renderBest(){
+  const b = getBest();
+  ["simple","medium","hard"].forEach(lv=>{
+    $("best-"+lv).innerHTML = b[lv]!=null ? `Record<b>${b[lv]}/10</b>` : "";
+  });
+}
+
+function show(id){
+  ["home","quiz","result"].forEach(s=>$(s).classList.toggle("hidden", s!==id));
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============ DÉROULEMENT ============ */
+function start(lv){
+  const L = LEVELS[lv];
+  state.level = lv;
+  state.i = 0; state.score = 0; state.wrong = []; state.answered = false;
+  // mélange des questions et des options
+  state.qs = shuffle(L.questions).map(q=>{
+    const correctText = q.o[q.a];
+    const opts = shuffle(q.o);
+    return { q:q.q, o:opts, a:opts.indexOf(correctText), e:q.e };
+  });
+  $("lvLabel").textContent = L.label;
+  show("quiz");
+  renderQ();
+}
+
+function renderQ(){
+  const q = state.qs[state.i], n = state.qs.length;
+  state.answered = false;
+  $("qnum").textContent = `Question ${state.i+1} / ${n}`;
+  $("qtext").textContent = q.q;
+  $("bar").style.width = (state.i/n*100)+"%";
+  $("scoreLive").textContent = "Score : "+state.score;
+  $("fb").innerHTML = "";
+  $("nextBtn").classList.add("hidden");
+  const box = $("opts"); box.innerHTML = "";
+  q.o.forEach((txt,idx)=>{
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = `<span class="k">${LETTERS[idx]}</span><span></span>`;
+    b.lastChild.textContent = txt;
+    b.addEventListener("click",()=>answer(idx));
+    box.appendChild(b);
+  });
+}
+
+function answer(idx){
+  if(state.answered) return;
+  state.answered = true;
+  const q = state.qs[state.i];
+  const btns = [...document.querySelectorAll("#opts .opt")];
+  btns.forEach((b,k)=>{
+    b.disabled = true;
+    if(k===q.a) b.classList.add("correct");
+    else if(k===idx) b.classList.add("wrong");
+    else b.classList.add("dim");
+  });
+  const fb = $("fb");
+  if(idx===q.a){
+    state.score++;
+    fb.innerHTML = `<div class="feedback ok"><strong>💖 Bravo, c'est la bonne réponse !</strong>Continue comme ça, tu es au top ✨</div>`;
+  } else {
+    state.wrong.push({ q:q.q, yours:q.o[idx], right:q.o[q.a], e:q.e });
+    fb.innerHTML = `<div class="feedback ko"><strong>🥺 Oups, pas tout à fait…</strong>
+      <span class="sol">✔ Bonne réponse : <span id="solTxt"></span></span>
+      <span>💡 <span id="expTxt"></span></span></div>`;
+    $("solTxt").textContent = q.o[q.a];
+    $("expTxt").textContent = q.e;
+  }
+  $("scoreLive").textContent = "Score : "+state.score;
+  $("bar").style.width = ((state.i+1)/state.qs.length*100)+"%";
+  const nb = $("nextBtn");
+  nb.textContent = state.i===state.qs.length-1 ? "Voir mon score 🎀" : "Suivante →";
+  nb.classList.remove("hidden");
+  setTimeout(()=>nb.scrollIntoView({behavior:"smooth",block:"center"}),150);
+}
+
+function next(){
+  if(state.i < state.qs.length-1){ state.i++; renderQ(); }
+  else finish();
+}
+
+function finish(){
+  const n = state.qs.length, s = state.score, pct = Math.round(s/n*100);
+  saveBest(state.level, s); renderBest();
+  show("result");
+  const starsCount = pct>=90?3 : pct>=70?2 : pct>=40?1 : 0;
+  $("stars").textContent = "⭐".repeat(starsCount) + "☆".repeat(3-starsCount);
+  $("scoreBig").innerHTML = `${s}/${n}<small>${pct} %</small>`;
+  // animation de l'anneau
+  const ring = $("ring"); ring.style.setProperty("--p",0);
+  let p = 0; const iv = setInterval(()=>{ p+=2; if(p>=pct){p=pct;clearInterval(iv);} ring.style.setProperty("--p",p); },18);
+
+  let msg, sub;
+  if(pct===100){ msg="Parfait, tu es une reine du cœur ! 👑"; sub="Aucune erreur, félicitations ! Passe au niveau suivant 💕"; }
+  else if(pct>=80){ msg="Excellent travail ! 🌟"; sub="Presque parfait, relis juste les petites erreurs ci-dessous."; }
+  else if(pct>=60){ msg="Bien joué, ma belle ! 🌷"; sub="Tu maîtrises l'essentiel, quelques points à revoir."; }
+  else if(pct>=40){ msg="Courage, tu progresses ! 🌸"; sub="Relis les explications ci-dessous puis réessaie."; }
+  else { msg="Pas de panique, on retente ! 💪"; sub="Reprends le cours tranquillement, tu vas y arriver 💗"; }
+  $("msg").textContent = msg; $("msgSub").textContent = sub;
+
+  const rv = $("review"); rv.innerHTML = "";
+  if(state.wrong.length===0){
+    rv.innerHTML = `<div class="perfect">🎉 Aucune erreur à corriger : 100 % de réussite !</div>`;
+    confetti(true);
+  } else {
+    const h = document.createElement("div"); h.className="review";
+    h.innerHTML = `<h3>📝 Tes erreurs à revoir (${state.wrong.length})</h3>`;
+    state.wrong.forEach((w,k)=>{
+      const d = document.createElement("div"); d.className="rv";
+      d.innerHTML = `<div class="q"></div><div class="you"></div><div class="good"></div><div class="ex"></div>`;
+      d.children[0].textContent = `${k+1}. ${w.q}`;
+      d.children[1].textContent = `✘ Ta réponse : ${w.yours}`;
+      d.children[2].textContent = `✔ Bonne réponse : ${w.right}`;
+      d.children[3].textContent = `💡 ${w.e}`;
+      h.appendChild(d);
+    });
+    rv.appendChild(h);
+    if(pct>=70) confetti(false);
+  }
+}
+
+/* ============ ÉVÉNEMENTS ============ */
+document.querySelectorAll(".level").forEach(b=>b.addEventListener("click",()=>start(b.dataset.lv)));
+$("nextBtn").addEventListener("click",next);
+$("retryBtn").addEventListener("click",()=>start(state.level));
+$("menuBtn").addEventListener("click",()=>show("home"));
+$("quitBtn").addEventListener("click",()=>{ if(confirm("Quitter le quiz et revenir au menu ?")) show("home"); });
+
+/* ============ DÉCORS FLOTTANTS ============ */
+(function(){
+  const em = ["💗","🌸","✨","🎀","💖","🌷","🦋","💕"];
+  for(let i=0;i<14;i++){
+    const s = document.createElement("div");
+    s.className="float";
+    s.textContent = em[i%em.length];
+    s.style.left = Math.random()*100+"vw";
+    s.style.fontSize = (14+Math.random()*22)+"px";
+    s.style.animationDuration = (18+Math.random()*22)+"s";
+    s.style.animationDelay = (-Math.random()*30)+"s";
+    document.body.appendChild(s);
+  }
+})();
+
+/* ============ CONFETTIS ============ */
+function confetti(big){
+  const c = $("confetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const cols = ["#ff6fae","#f0479a","#ffc2dd","#a855f7","#ffd9c7","#fff"];
+  const N = big?160:80;
+  const ps = Array.from({length:N},()=>({
+    x:Math.random()*c.width, y:-20-Math.random()*c.height*0.5,
+    r:4+Math.random()*6, vx:-1.5+Math.random()*3, vy:2+Math.random()*3.5,
+    col:cols[Math.floor(Math.random()*cols.length)], rot:Math.random()*6, vr:-.1+Math.random()*.2,
+    heart:Math.random()<.35
+  }));
+  let frames = 0;
+  (function tick(){
+    ctx.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+      ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot); ctx.fillStyle=p.col;
+      if(p.heart){ ctx.font=(p.r*3)+"px serif"; ctx.fillText("💗",0,0); }
+      else ctx.fillRect(-p.r/2,-p.r/2,p.r,p.r*1.6);
+      ctx.restore();
+    });
+    if(++frames<260) requestAnimationFrame(tick); else ctx.clearRect(0,0,c.width,c.height);
+  })();
+}
+
+renderBest();
+</script>
+</body>
+</html>
